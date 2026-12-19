@@ -32,7 +32,7 @@
 
 **Research integrity:** The checked-in experiments report mixed and negative findings. The repository does **not** demonstrate quantum advantage; the strongest classical routing heuristics remain ahead in the reported VRP benchmarks. This project documents those limits instead of overstating the results.
 
-**Large benchmark artifacts:** Four large source files are preserved as ordered base64-encoded shards to stay within GitHub's individual upload limit. Reconstruct and verify them with `python scripts/restore_large_artifacts.py` before running analyses that use those files. See [large artifact restoration](docs/LARGE_ARTIFACTS.md).
+**Large benchmark artifacts:** Four large source files are preserved as ordered binary shards to stay within GitHub's individual upload limit. Reconstruct and verify them with `python scripts/restore_large_artifacts.py` before running analyses that use those files. See [large artifact restoration](docs/LARGE_ARTIFACTS.md).
 
 ---
 
