@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-labelledby="title desc">
+<title id="title">Q-Fleet — Quantum Reservoir Computing</title>
+<desc id="desc">An animated quantum-inspired routing network, with the AQVH 2025 finalist achievement.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#061526"/><stop offset=".55" stop-color="#101b35"/><stop offset="1" stop-color="#21123a"/></linearGradient>
+  <linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/><animate attributeName="x1" values="0%;100%;0%" dur="9s" repeatCount="indefinite"/><animate attributeName="x2" values="100%;0%;100%" dur="9s" repeatCount="indefinite"/></linearGradient>
+  <radialGradient id="orb"><stop offset="0" stop-color="#67e8f9" stop-opacity=".3"/><stop offset="1" stop-color="#67e8f9" stop-opacity="0"/></radialGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="2" y="2" width="1196" height="226" rx="24" fill="url(#bg)" stroke="url(#edge)" stroke-width="2"/>
+<circle cx="1040" cy="100" r="140" fill="url(#orb)"/>
+<g transform="translate(100 115)" fill="none" stroke="url(#edge)" stroke-width="2.5" filter="url(#glow)">
+  <circle r="68" stroke-dasharray="8 10"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="26s" repeatCount="indefinite"/></circle>
+  <circle r="45" stroke-opacity=".8"/>
+  <circle r="20" stroke-dasharray="3 6"><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="13s" repeatCount="indefinite"/></circle>
+  <circle r="7" fill="#67e8f9" stroke="none"><animate attributeName="r" values="5;10;5" dur="2s" repeatCount="indefinite"/></circle>
+  <path d="M-92 0H-68M68 0H92M0-92V-68M0 68V92" stroke-opacity=".7"/>
+  <circle cx="-48" cy="-42" r="5" fill="#a78bfa"/><circle cx="50" cy="-39" r="5" fill="#2dd4bf"/>
+  <circle cx="42" cy="51" r="5" fill="#38bdf8"/><circle cx="-51" cy="44" r="5" fill="#a78bfa"/>
+  <path d="M-48 -42L0 0L50 -39M0 0L42 51L-51 44Z" stroke-opacity=".5"/>
+</g>
+<g fill="none" stroke="url(#edge)" stroke-width="2" stroke-opacity=".55">
+  <path d="M210 42H280L300 58H360M210 190H285L305 174H375"/>
+  <path d="M830 42H910L928 60H1000M830 190H900L920 172H1000"/>
+  <path d="M785 110H890L908 94H1085"/>
+</g>
+<g filter="url(#glow)" fill="#67e8f9"><circle cx="360" cy="58" r="4"><animate attributeName="opacity" values=".2;1;.2" dur="2.2s" repeatCount="indefinite"/></circle><circle cx="1000" cy="60" r="4"><animate attributeName="opacity" values="1;.25;1" dur="2.5s" repeatCount="indefinite"/></circle></g>
+<text x="400" y="92" font-family="Segoe UI,Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="5" fill="#f0f9ff">Q-FLEET</text>
+<text x="402" y="128" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="3" fill="#67e8f9">QUANTUM RESERVOIR COMPUTING</text>
+<text x="402" y="157" font-family="Consolas,monospace" font-size="14" letter-spacing="1.5" fill="#c4b5fd">DYNAMIC VEHICLE ROUTING  /  QUANTUM + CLASSICAL</text>
+<rect x="402" y="178" width="326" height="30" rx="15" fill="#312e81" fill-opacity=".72" stroke="#a78bfa" stroke-opacity=".85"/>
+<text x="565" y="198" text-anchor="middle" font-family="Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#ede9fe">AQVH 2025 QUANTUM HACKATHON • FINALIST</text>
+</svg>

@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*
+!.env.example
+.env.local
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# Distribution
+dist/
+build/
+*.egg-info/data/
+
+# Data sets
+data/
+
+
+
+# Rebuildable benchmark feature cache (archived in results/feature_cache.tar.gz)
+results/feature_cache/
+
+# Duplicate N=10 run kept locally for variance checking
+results/pairwise_10/
+
+# Local validation and generated graph artifacts
+.venv-validation/
+graphify-out/
