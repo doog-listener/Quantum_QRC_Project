@@ -1,0 +1,31 @@
+name: Snapshot integrity
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Compile and restore-artifact integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile project Python files
+        run: |
+          python -m compileall -q main.py config.py modules scripts tests utils multi_objective_encoder.py
+
+      - name: Verify all imported large artifacts
+        run: python scripts/restore_large_artifacts.py --verify-only
