@@ -15,7 +15,7 @@ The project was developed collaboratively. This repository is a separately maint
 
 ## What was transferred
 
-The source repository's 163 tracked files were reviewed. The source README was retained unchanged at [UPSTREAM_README_2026-12-19.md](UPSTREAM_README_2026-12-19.md); the root README was rewritten for this repository. Four large files are stored in ordered binary shards and can be reconstructed with [restore_large_artifacts.py](../scripts/restore_large_artifacts.py). Their restored bytes are checked against the original Git blob SHA-1 and expected file size.
+The source repository's 163 tracked files were reviewed. The source README was retained unchanged at [UPSTREAM_README_2026-12-19.md](UPSTREAM_README_2026-12-19.md); the root README was rewritten for this repository. Four large files are stored in ordered base64-encoded shards and can be reconstructed with [restore_large_artifacts.py](../scripts/restore_large_artifacts.py). Their restored bytes are checked against the original Git blob SHA-1 and expected file size.
 
 This is a snapshot import of the upstream `main` content at the commit above. It does **not** recreate the original upstream commit history.
 
