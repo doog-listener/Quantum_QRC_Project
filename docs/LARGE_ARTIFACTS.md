@@ -1,6 +1,6 @@
 # Large benchmark artifact restoration
 
-Four upstream files exceed the per-request file-upload limit used during this repository import. Their bytes have been preserved in ordered parts under `data-shards/`; no numeric results have been edited or regenerated.
+Four upstream files exceed the per-request file-upload limit used during this repository import. Their bytes have been preserved as ordered base64-encoded parts under `data-shards/`; no numeric results have been edited or regenerated.
 
 From the repository root:
 
@@ -9,7 +9,7 @@ python scripts/restore_large_artifacts.py --verify-only
 python scripts/restore_large_artifacts.py
 ```
 
-The first command verifies each concatenated file without writing it. The second reconstructs the original paths. The helper checks both the original byte count and the original Git blob SHA-1 before writing. It stops if a destination exists with different content; use `--force` only when you intentionally want to replace such a file with the verified source bytes.
+The first command verifies each concatenated file without writing it. The second reconstructs the original paths. The helper concatenates the parts, base64-decodes the original bytes, and checks both the original byte count and original Git blob SHA-1 before writing. It stops if a destination exists with different content; use `--force` only when you intentionally want to replace such a file with the verified source bytes.
 
 | Restored path | Expected size | Parts | Original Git blob SHA-1 |
 |---|---:|---:|---|

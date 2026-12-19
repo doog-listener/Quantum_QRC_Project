@@ -8,6 +8,8 @@ writing, so it cannot silently restore corrupted or out-of-order data.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import hashlib
 import sys
 from pathlib import Path
@@ -44,11 +46,15 @@ def git_blob_sha1(data: bytes) -> str:
 
 def restore(relative_path: str, info: dict, verify_only: bool, force: bool) -> None:
     part_prefix = ROOT / "data-shards" / relative_path
-    chunks = [
-        part_prefix.with_name(part_prefix.name + f".part-{index:03d}").read_bytes()
+    encoded_parts = [
+        part_prefix.with_name(part_prefix.name + f".part-{index:03d}").read_bytes().strip()
         for index in range(1, info["parts"] + 1)
     ]
-    payload = b"".join(chunks)
+    encoded = b"".join(encoded_parts)
+    try:
+        payload = base64.b64decode(encoded, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise ValueError(f"{relative_path}: invalid base64 shard data") from exc
     if len(payload) != info["size"]:
         raise ValueError(
             f"{relative_path}: size mismatch: expected {info['size']}, got {len(payload)}"
