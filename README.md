@@ -69,12 +69,13 @@ pip install -r requirements.txt
 
 **2. Download the QOBLIB Benchmark Data**
 
-Create the data directory and download the VRP instances:
+The benchmark script expects the QOBLIB repository at `data/QOBLIB`, including the instance `09-routing/instances/XSH-n20-k4-01.vrp`. Clone the dataset repository into that location:
 
 ```bash
-mkdir -p data/QOBLIB/09-routing/instances
-### Dataset setup — XSH-n20-k4-01.vrp
+git clone --depth 1 https://github.com/ZIB-AOPT/QOBLIB.git data/QOBLIB
 ```
+
+If you only need to run the API demo, this benchmark dataset is not required.
 
 **3. Generate the Offline Quantum Weights (Crucial)**
 
@@ -109,7 +110,7 @@ This approach is informed by research into quantum reservoirs, including work by
 * **Quantum Reservoir Computing (QRC):** A fixed, random quantum system acts as a "reservoir" to capture complex patterns. A classical readout layer is then trained to map reservoir states to optimal routes.
 * **Real-Time Adaptation:** The QRC solver can adapt to new traffic jams or add priority deliveries in under a second.
 * **Hybrid Solver:** The API can intelligently switch between the ultra-fast QRC solver and a traditional (but slower) QAOA solver for full-scale optimization.
-* **Self-Training:** On startup, the API automatically generates synthetic VRP data and trains the QRC model, making it instantly ready for requests.
+* **Offline Parameter Loading:** Run `python scripts/run_offline_training.py` to generate the locked reservoir parameters. On startup, the API loads the matching file from `weights/`; it does not perform this offline training step automatically. If the file is missing, QRC is not trained and requests may use the QAOA/classical fallback path.
 
 
 ## Key API Endpoints
