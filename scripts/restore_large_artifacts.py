@@ -88,7 +88,7 @@ def restore(relative_path: str, info: dict, verify_only: bool, force: bool) -> N
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "artifacts", nargs="*", choices=sorted(ARTIFACTS),
+        "artifacts", nargs="*", metavar="ARTIFACT",
         help="Optional artifact paths to restore; defaults to all four.",
     )
     parser.add_argument(
@@ -101,6 +101,9 @@ def main() -> int:
     )
     args = parser.parse_args()
     selected = args.artifacts or list(ARTIFACTS)
+    unknown = [path for path in selected if path not in ARTIFACTS]
+    if unknown:
+        parser.error("unknown artifact path(s): " + ", ".join(unknown))
     try:
         for relative_path in selected:
             restore(relative_path, ARTIFACTS[relative_path], args.verify_only, args.force)
